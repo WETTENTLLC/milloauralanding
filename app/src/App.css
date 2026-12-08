@@ -155,3 +155,19 @@ conic-gradient(from 35deg at 75% 72%,transparent 0deg,transparent 28deg,rgba(227
 @media(max-width:1000px){.wg-track-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.wg-track-grid-compact{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:700px){.wg-song-library{padding:20px 14px}.wg-track-grid,.wg-track-grid-compact{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.wg-track-card-copy{padding:10px}.wg-track-card-copy h3{font-size:13px}.wg-track-actions a{font-size:10px}.wg-track-play{width:36px;height:36px}}
 @media(max-width:360px){.wg-track-grid,.wg-track-grid-compact{grid-template-columns:1fr 1fr}}
+
+
+/* Live 30 Days / 30 Songs fan championship announcement */
+.wg-live-announcement{display:grid;grid-template-columns:minmax(260px,.85fr) 1.15fr;gap:clamp(26px,5vw,70px);align-items:center;padding:clamp(30px,6vw,82px) clamp(22px,7vw,110px);background:radial-gradient(ellipse at 80% 15%,#33251d,#111310 55%,#090a09);border-bottom:1px solid #6a5534}
+.wg-live-art{max-width:510px;width:100%;margin:auto;border:1px solid #b99a63;box-shadow:0 22px 65px #0009}
+.wg-live-art img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover}
+.wg-live-copy{max-width:690px}
+.wg-live-copy h2{font-size:clamp(2.5rem,5.5vw,5.5rem);margin:12px 0 20px}
+.wg-live-copy h2 em{font-style:normal;color:#d6bb86}
+.wg-live-copy>p{max-width:620px;color:#d0cbc0;font-size:clamp(15px,1.5vw,18px);line-height:1.75}
+.wg-live-copy .wg-live-rule{margin-top:12px;color:#f1dcb3;font-weight:700;font-size:14px}
+.wg-live-copy .wg-btn{margin-top:24px}
+.wg-live-pulse{display:inline-block;width:8px;height:8px;margin-right:8px;border-radius:50%;background:#e8bd65;box-shadow:0 0 0 5px #e8bd6522,0 0 18px #e8bd65;animation:wg-live-pulse 1.7s ease-in-out infinite}
+@keyframes wg-live-pulse{50%{box-shadow:0 0 0 9px #e8bd650c,0 0 24px #e8bd65}}
+@media(max-width:760px){.wg-live-announcement{grid-template-columns:1fr;padding:44px 22px;gap:28px}.wg-live-art{max-width:390px}.wg-live-copy{text-align:center;margin:auto}.wg-live-copy .wg-kicker{margin-bottom:13px}.wg-live-copy .wg-btn{justify-content:center}.wg-live-copy h2{font-size:clamp(2.5rem,10vw,4rem)}}
+@media(prefers-reduced-motion:reduce){.wg-live-pulse{animation:none}}
