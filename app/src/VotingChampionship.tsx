@@ -9,6 +9,7 @@ type AuthUser = { id: string; email?: string; email_confirmed_at?: string | null
 const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL as string | undefined;
 const SUPABASE_ANON_KEY = import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined;
 const TOKEN_KEY = 'wett-girls-voter-token';
+const PICKS_KEY = 'wett-girls-pending-picks';
 
 function apiHeaders(token?: string) {
   return {
@@ -22,7 +23,10 @@ export default function VotingChampionship() {
   const configured = Boolean(SUPABASE_URL && SUPABASE_ANON_KEY);
   const [round, setRound] = useState<Round | null>(null);
   const [songs, setSongs] = useState<Song[]>([]);
-  const [selected, setSelected] = useState<string[]>([]);
+  const [selected, setSelected] = useState<string[]>(() => {
+    try { return JSON.parse(sessionStorage.getItem(PICKS_KEY) || '[]') as string[]; }
+    catch { return []; }
+  });
   const [email, setEmail] = useState('');
   const [ageConfirmed, setAgeConfirmed] = useState(false);
   const [user, setUser] = useState<AuthUser | null>(null);
@@ -34,6 +38,10 @@ export default function VotingChampionship() {
   const [submitted, setSubmitted] = useState(false);
 
   const headers = useMemo(() => apiHeaders(token), [token]);
+
+  useEffect(() => {
+    sessionStorage.setItem(PICKS_KEY, JSON.stringify(selected));
+  }, [selected]);
 
   async function loadRound() {
     if (!configured) { setLoading(false); return; }
@@ -128,18 +136,20 @@ export default function VotingChampionship() {
       {user && !submitted ? <div className="wg-verified"><ShieldCheck size={17}/> Verified as {user.email || 'your email'}</div> : null}
       <div className="wg-song-grid">
         {songs.map(song => <label className={'wg-song-option ' + (selected.includes(song.id) ? 'is-selected' : '')} key={song.id}>
-          <input type="checkbox" checked={selected.includes(song.id)} disabled={!user || submitted || (!selected.includes(song.id) && selected.length >= round.max_selections)} onChange={() => toggleSong(song.id)}/>
+          <input type="checkbox" checked={selected.includes(song.id)} disabled={submitted || (!selected.includes(song.id) && selected.length >= round.max_selections)} onChange={() => toggleSong(song.id)}/>
           <span className="wg-song-number">{String(song.display_order).padStart(2,'0')}</span>
           <span className="wg-song-title">{song.title}</span>
           {selected.includes(song.id) ? <CheckCircle2 size={18}/> : null}
         </label>)}
       </div>
-      {!user ? <form className="wg-voter-form" onSubmit={sendMagicLink}>
+      {!user ? <>
+        <p className="wg-pick-progress">{selected.length} of {round.max_selections} selected. Your picks will stay saved while you verify your email.</p>
+        <form className="wg-voter-form" onSubmit={sendMagicLink}>
         <label className="wg-age-confirm"><input type="checkbox" checked={ageConfirmed} onChange={e => setAgeConfirmed(e.target.checked)}/><span>I confirm that I am at least 13 years old.</span></label>
         <label htmlFor="wg-voter-email">Email address</label>
         <div className="wg-email-row"><Mail size={18}/><input id="wg-voter-email" type="email" autoComplete="email" required value={email} onChange={e => setEmail(e.target.value)} placeholder="you@example.com"/><button type="submit" disabled={sending || !ageConfirmed}>{sending ? 'Sending…' : 'Verify email'}</button></div>
         <small>We’ll email you a secure sign-in link. You must verify your email before voting. By continuing, you agree to the <a href="terms.html" target="_blank" rel="noreferrer">Voting Terms</a> and acknowledge the <a href="privacy.html" target="_blank" rel="noreferrer">Privacy Notice</a>. Your account and ballot are linked internally for one-vote enforcement; voting is not anonymous.</small>
-      </form> : <div className="wg-submit-row"><span>{selected.length} of {round.max_selections} selected</span><button onClick={submitBallot} disabled={sending || selected.length === 0 || submitted}>{submitted ? 'Ballot recorded' : sending ? 'Submitting…' : 'Submit my ballot'}</button></div>}
+      </form></> : <div className="wg-submit-row"><span>{selected.length} of {round.max_selections} selected</span><button onClick={submitBallot} disabled={sending || selected.length === 0 || submitted}>{submitted ? 'Ballot recorded' : sending ? 'Submitting…' : 'Submit my ballot'}</button></div>}
       {message && <p className="wg-voting-success" role="status">{message}</p>}
       {error && <p className="wg-voting-error" role="alert">{error}</p>}
     </div>}
