@@ -16,7 +16,8 @@ const apple = 'https://music.apple.com/us/search?term=WETT%20Girls';
 const officialLogo = 'https://d2ol7oe51mr4n9.cloudfront.net/user_30zhnNWOXaygqeYTbhEO5mnIHNL/18b0e5f2-ad4e-44bb-8579-c0c5093cd954.png';
 const official880 = 'https://d2ol7oe51mr4n9.cloudfront.net/user_30zhnNWOXaygqeYTbhEO5mnIHNL/b3e04655-ec07-4b50-b959-a85210ced4f3.png';
 const officialEros = 'https://d2ol7oe51mr4n9.cloudfront.net/user_30zhnNWOXaygqeYTbhEO5mnIHNL/13719639-9f4a-4958-9341-75f75a71e43d.png';
-const officialLiquidAssets = 'https://united-masters.imgix.net/mHVVQUFXNpFD?auto=compress%2Cformat&fit=crop&h=900&q=90&w=900';
+const officialLiquidAssets = 'https://d2ol7oe51mr4n9.cloudfront.net/user_30zhnNWOXaygqeYTbhEO5mnIHNL/bebe0486-e404-4b0f-9613-318838dacc42.jpg';
+const challengeArtwork = 'https://d2ol7oe51mr4n9.cloudfront.net/user_30zhnNWOXaygqeYTbhEO5mnIHNL/bebe0486-e404-4b0f-9613-318838dacc42.jpg';
 
 const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL as string | undefined;
 const SUPABASE_ANON_KEY = import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined;
@@ -208,6 +209,16 @@ function App() {
         </section>
 
         <div className="wg-ticker" aria-label="WETT Girls message"><div>NOT JUST A SOUND <span>✦</span> A WHOLE NEW WAY TO BE AN ARTIST <span>✦</span> MILLO MY + AURA HALL <span>✦</span> OAKLAND TO EVERYWHERE <span>✦</span></div></div>
+        <section className="wg-live-announcement" aria-labelledby="wg-live-title">
+          <div className="wg-live-art"><img src={challengeArtwork} alt="WETT Girls 30 Days 30 Songs Challenge — Millo My, Aura Hall and creator Bay Hef" loading="eager"/></div>
+          <div className="wg-live-copy">
+            <span className="wg-kicker"><span className="wg-live-pulse"/> THE FAN CHAMPIONSHIP IS LIVE</span>
+            <h2 id="wg-live-title">30 days. 30 songs.<br/><em>Now it’s your turn.</em></h2>
+            <p>The music is out. Listen to all 30 tracks, choose your favorites, and help Millo My &amp; Aura Hall decide which songs make the Top 8.</p>
+            <p className="wg-live-rule">Choose up to 2 songs per verified email. The winning song earns a full music video or special visual.</p>
+            <a className="wg-btn wg-btn-primary" href="#official-ballot">Vote in the live championship <ArrowDown size={18}/></a>
+          </div>
+        </section>
 
         <section id="artists" className="wg-section wg-artists">
           <div className="wg-section-heading">
