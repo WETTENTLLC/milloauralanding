@@ -54,6 +54,7 @@ const songInstagramPosts: Record<number, string> = {
   27: 'https://www.instagram.com/reel/DfbseW6OqZw/',
   28: 'https://www.instagram.com/reel/Df70fPDT_6P/',
   29: 'https://www.instagram.com/reel/DgLJroYTSkL/',
+  30: 'https://www.instagram.com/reel/Dgdp6OTsX-8/',
 };
 
 const releases = [
@@ -75,7 +76,7 @@ function SongCatalogGrid({ songs, loading, compact = false }: { songs: CatalogSo
     <div className={'wg-track-grid ' + (compact ? 'wg-track-grid-compact' : '')} aria-label="WETT Girls 30-song catalog">
       {songs.map(song => {
         const postUrl = songInstagramPosts[song.challenge_number];
-        const listenUrl = postUrl || 'https://unitedmasters.com/m/liquid-assets-2';
+        const listenUrl = postUrl || instagram;
         return (
           <article className="wg-track-card" key={song.id}>
             <a className="wg-track-art" href={listenUrl} target="_blank" rel="noreferrer" aria-label={`Listen to ${song.title}`}>
@@ -88,13 +89,13 @@ function SongCatalogGrid({ songs, loading, compact = false }: { songs: CatalogSo
               <span className="wg-track-credit">MILLO MY × AURA HALL</span>
               <div className="wg-track-actions">
                 <a className="wg-track-listen" href={listenUrl} target="_blank" rel="noreferrer">
-                  {postUrl ? 'Listen on Instagram' : 'Listen on UnitedMasters'} <ArrowUpRight size={14}/>
+                  Listen on Instagram <ArrowUpRight size={14}/>
                 </a>
                 <a className="wg-track-social" href={postUrl || instagram} target="_blank" rel="noreferrer">
-                  <Instagram size={14}/> {postUrl ? 'Like · Comment · Share' : 'Find on Instagram'}
+                  <Instagram size={14}/> Like · Comment · Share
                 </a>
               </div>
-              {!postUrl && <small className="wg-track-note">Dedicated Instagram post link not yet matched.</small>}
+              
             </div>
           </article>
         );
@@ -335,12 +336,12 @@ function App() {
             <div className="wg-contest-song-library">
               <span className="wg-kicker">LISTEN BEFORE YOU VOTE</span>
               <h3>All 30 songs. <em>Your next favorite.</em></h3>
-              <p>Browse the full lineup below. Open a song's Instagram post to listen, react, comment or share. Tracks without a matched post link open the official album stream and WETT Girls profile.</p>
+              <p>Browse the full lineup below. Open a song's Instagram post to listen, react, comment or share. Each song opens its matching Instagram post so you can listen, react, comment or share before voting.</p>
               <SongCatalogGrid songs={catalogSongs} loading={catalogLoading} compact/>
             </div>
 
             <div className="wg-challenge-label"><span className="wg-dot"/> OFFICIAL TOP 8 FAN CHAMPIONSHIP</div>
-            <p>Listen back, choose the records that stayed with you, and help decide the official Top 8. The winning song earns a full music video or a special visual. The official ballot will open here when a voting round is announced.</p>
+            <p>Listen back, choose the records that stayed with you, and help decide the official Top 8. The winning song earns a full music video or a special visual. The official ballot is open now. Choose up to two songs after verifying your email.</p>
             <a href="#official-ballot" className="wg-btn wg-btn-primary">Go to the official ballot <ArrowDown size={18}/></a>
             <VotingChampionship />
             <aside className="wg-inquiry-card" aria-label="WETT Girls song and collaboration inquiries">
